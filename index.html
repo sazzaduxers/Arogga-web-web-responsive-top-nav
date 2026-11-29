@@ -32966,7 +32966,8 @@ window.__ArNavHome = HomePage;
 <script>
 (function(){
   var e=React.createElement;
-  var inFrame=location.hash==='#mobile-frame';
+  var inFrame=location.hash==='#mobile-frame'||window.name==='ar-mobile-frame';
+  var SRC=inFrame?'':'<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   function App(){
     var s=React.useState(function(){try{return localStorage.getItem('arView')||'web';}catch(x){return 'web';}}),view=s[0],setView=s[1];
     var w=React.useState(window.innerWidth),vw=w[0],setVw=w[1];
@@ -32977,8 +32978,8 @@ window.__ArNavHome = HomePage;
       ['web','mobile'].map(function(v){var on=view===v;return e('button',{key:v,role:'tab','aria-selected':on,onClick:function(){pick(v);},style:{height:32,padding:'0 16px',border:'none',borderRadius:999,cursor:'pointer',fontFamily:'Inter,system-ui,sans-serif',fontWeight:600,fontSize:13,background:on?'#fff':'transparent',color:on?'#181D27':'#fff'}},v==='web'?'Web':'Web responsive (375)');}));
     if(view==='mobile'&&!narrow){
       return e(React.Fragment,null,
-        e('div',{style:{position:'fixed',inset:0,background:'#E9ECF0',display:'flex',justifyContent:'center'}},
-          e('iframe',{title:'Arogga web responsive',src:location.pathname+location.search+'#mobile-frame',style:{width:375,height:'100%',border:'none',background:'#fff',boxShadow:'0 0 0 1px #D0D5DD, 0 20px 50px rgba(16,22,40,0.18)'}})),
+        e('div',{style:{position:'fixed',inset:0,background:'#E9ECF0',display:'flex',alignItems:'center',justifyContent:'center',overflow:'auto'}},
+          e('iframe',{title:'Arogga web responsive',name:'ar-mobile-frame',srcDoc:SRC,style:{width:375,height:812,flex:'none',border:'none',background:'#fff',boxShadow:'0 0 0 1px #D0D5DD, 0 20px 50px rgba(16,22,40,0.18)'}})),
         toggle);
     }
     return e(React.Fragment,null,e(ArNav.Home,{mode:'partial-a',hideSwitcher:true}),toggle);
