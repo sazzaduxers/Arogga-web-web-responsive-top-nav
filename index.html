@@ -5128,9 +5128,10 @@ function AiAssistant({
     }
   }, "AI");
   if (!open && !embedded) {
+    if ((window.__arForceWidth || window.innerWidth) < 768) return null;
     return /*#__PURE__*/React.createElement("button", {
-      onClick: () => setOpen(true),
-      "aria-label": 'Open chat',
+      onClick: () => {},
+      "aria-label": 'Chat',
       style: {
         position: 'fixed',
         right: fullScreen ? 16 : 24,
